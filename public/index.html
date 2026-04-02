@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MODÉ — 時尚服飾購物</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;--white:#fff;--off-white:#fafaf9;--cream:#f5f0eb;
+  --gray-100:#f5f5f4;--gray-200:#e7e5e4;--gray-300:#d6d3d1;
+  --gray-400:#a8a29e;--gray-500:#78716c;--gray-600:#57534e;
+  --gray-700:#44403c;--gray-800:#292524;--gray-900:#1c1917;
+  --accent:#8b5e3c;--accent-light:#c4a882;--accent-dark:#6b4226;
+  --danger:#dc2626;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'Inter',-apple-system,sans-serif;
+  --radius:8px;--radius-lg:16px;
+  --shadow:0 1px 3px rgba(0,0,0,.08);
+  --shadow-md:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 32px rgba(0,0,0,.12);
+  --transition:.25s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--gray-900);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block;object-fit:cover}
+button{cursor:pointer;font-family:inherit;border:none;background:none}
+ul{list-style:none}
+
+/* ===== Announcement Bar ===== */
+.announcement{background:var(--black);color:var(--white);text-align:center;padding:10px 16px;font-size:.78rem;letter-spacing:.5px;font-weight:500}
+.announcement span{color:var(--accent-light)}
+
+/* ===== Header ===== */
+.header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--gray-200);transition:box-shadow var(--transition)}
+.header.scrolled{box-shadow:var(--shadow-md)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1320px;margin:0 auto;padding:0 24px}
+.logo{font-family:var(--font-display);font-size:1.6rem;font-weight:700;letter-spacing:2px;color:var(--black)}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:32px}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--gray-600);letter-spacing:.3px;position:relative;transition:color var(--transition)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--black);transition:width var(--transition)}
+.nav-links a:hover{color:var(--black)}
+.nav-links a:hover::after{width:100%}
+.nav-icons{display:flex;align-items:center;gap:8px}
+.icon-btn{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:background var(--transition)}
+.icon-btn:hover{background:var(--gray-100)}
+.icon-btn svg{width:20px;height:20px;stroke:var(--gray-800);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cart-badge{position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;background:var(--black);color:var(--white);font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.wishlist-nav-badge{position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;background:var(--danger);color:var(--white);font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center;display:none}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:8px}
+.hamburger span{width:20px;height:1.5px;background:var(--gray-800);transition:var(--transition)}
+
+/* ===== Search Bar ===== */
+.search-bar-wrap{position:relative;display:flex;align-items:center}
+.search-input{width:0;padding:8px 0;border:none;border-bottom:1.5px solid transparent;background:transparent;font-size:.85rem;font-family:inherit;outline:none;transition:all .3s;color:var(--gray-900)}
+.search-input.open{width:180px;padding:8px 12px;border-bottom-color:var(--gray-400)}
+.search-input::placeholder{color:var(--gray-400)}
+
+/* ===== Hero ===== */
+.hero{position:relative;height:90vh;min-height:560px;overflow:hidden;background:var(--black)}
+.hero-slides{display:flex;width:300%;height:100%;transition:transform .8s cubic-bezier(.4,0,.2,1)}
+.hero-slide{width:calc(100%/3);position:relative;flex-shrink:0}
+.hero-slide img{width:100%;height:100%;object-fit:cover;opacity:.7}
+.hero-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--white)}
+.hero-content{max-width:640px;padding:0 24px}
+.hero-tag{display:inline-block;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;border:1px solid rgba(255,255,255,.4);padding:6px 16px;margin-bottom:20px;font-weight:500}
+.hero h1{font-family:var(--font-display);font-size:3.5rem;font-weight:600;line-height:1.15;margin-bottom:16px}
+.hero p{font-size:1rem;opacity:.8;margin-bottom:32px;max-width:420px;margin-left:auto;margin-right:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 32px;font-size:.85rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;border-radius:0;transition:all var(--transition)}
+.btn-white{background:var(--white);color:var(--black)}
+.btn-white:hover{background:var(--cream);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.btn-black{background:var(--black);color:var(--white)}
+.btn-black:hover{background:var(--gray-800);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--black);border:1.5px solid var(--black)}
+.btn-outline:hover{background:var(--black);color:var(--white)}
+.btn-accent{background:var(--accent);color:var(--white)}
+.btn-accent:hover{background:var(--accent-dark);transform:translateY(-2px)}
+.hero-dots{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:2}
+.hero-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.4);border:none;transition:all var(--transition)}
+.hero-dot.active{background:var(--white);transform:scale(1.2)}
+
+/* ===== Categories ===== */
+.categories{padding:80px 0}
+.container{max-width:1320px;margin:0 auto;padding:0 24px}
+.section-header{text-align:center;margin-bottom:48px}
+.section-header h2{font-family:var(--font-display);font-size:2rem;font-weight:600;margin-bottom:8px}
+.section-header p{color:var(--gray-500);font-size:.9rem}
+.section-header .divider{width:48px;height:2px;background:var(--accent);margin:16px auto 0}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cat-card{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:var(--radius);cursor:pointer}
+.cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.cat-card:hover img{transform:scale(1.08)}
+.cat-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55) 0%,transparent 60%)}
+.cat-label{position:absolute;bottom:0;left:0;right:0;padding:20px;z-index:1;color:var(--white)}
+.cat-label h3{font-family:var(--font-display);font-size:1.2rem;margin-bottom:4px}
+.cat-label span{font-size:.78rem;opacity:.8}
+
+/* ===== Products ===== */
+.products{padding:80px 0;background:var(--off-white)}
+
+/* ===== Filter Sidebar ===== */
+.filter-sidebar{background:var(--white);transform:translateX(-280px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.4,0,.2,1),opacity .35s;position:fixed;left:0;top:0;bottom:0;z-index:150;overflow-y:auto;width:280px;padding:80px 24px 24px}
+.filter-sidebar.open{transform:translateX(0);opacity:1;pointer-events:all}
+.filter-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:149;opacity:0;pointer-events:none;transition:opacity .3s}
+.filter-overlay.open{opacity:1;pointer-events:all}
+.filter-sidebar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--gray-200)}
+.filter-sidebar-header h3{font-family:var(--font-display);font-size:1.1rem}
+.filter-close-btn{font-size:1.3rem;color:var(--gray-500);padding:4px}
+.filter-section{margin-bottom:28px}
+.filter-section-title{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--gray-600);margin-bottom:14px}
+.price-range-wrap{padding:4px 0}
+.price-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--gray-500);margin-bottom:10px}
+.price-track{position:relative;height:4px;background:var(--gray-200);border-radius:2px;margin:12px 0}
+.price-track-fill{position:absolute;height:100%;background:var(--black);border-radius:2px}
+input[type=range].price-slider{position:absolute;top:50%;transform:translateY(-50%);width:100%;appearance:none;-webkit-appearance:none;background:transparent;pointer-events:none;height:4px}
+input[type=range].price-slider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--black);border:2px solid var(--white);box-shadow:0 0 0 1px var(--gray-400);pointer-events:all;cursor:pointer}
+input[type=range].price-slider::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--black);border:2px solid var(--white);box-shadow:0 0 0 1px var(--gray-400);pointer-events:all;cursor:pointer}
+.filter-checkbox-list{display:flex;flex-direction:column;gap:10px}
+.filter-checkbox-item{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.85rem;color:var(--gray-700)}
+.filter-checkbox-item input[type=checkbox]{width:16px;height:16px;accent-color:var(--black);cursor:pointer}
+.filter-size-chips{display:flex;flex-wrap:wrap;gap:8px}
+.filter-size-chip{padding:5px 12px;border:1px solid var(--gray-300);border-radius:20px;font-size:.78rem;font-weight:500;color:var(--gray-600);cursor:pointer;transition:all var(--transition)}
+.filter-size-chip:hover,.filter-size-chip.active{border-color:var(--black);background:var(--black);color:var(--white)}
+.filter-actions{display:flex;gap:8px;margin-top:8px}
+.filter-apply-btn{flex:1;padding:10px;background:var(--black);color:var(--white);font-size:.82rem;font-weight:600;border-radius:var(--radius);letter-spacing:.5px}
+.filter-reset-btn{padding:10px 16px;border:1px solid var(--gray-300);font-size:.82rem;color:var(--gray-600);border-radius:var(--radius)}
+.filter-reset-btn:hover{border-color:var(--black);color:var(--black)}
+
+.filter-bar{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:40px;flex-wrap:wrap}
+.filter-btn{padding:8px 20px;font-size:.82rem;font-weight:500;color:var(--gray-500);border:1px solid var(--gray-300);border-radius:24px;transition:all var(--transition);background:var(--white)}
+.filter-btn:hover,.filter-btn.active{background:var(--black);color:var(--white);border-color:var(--black)}
+.filter-toggle-btn{padding:8px 16px;font-size:.82rem;font-weight:500;color:var(--gray-600);border:1px solid var(--gray-300);border-radius:24px;background:var(--white);display:flex;align-items:center;gap:6px;transition:all var(--transition)}
+.filter-toggle-btn:hover{border-color:var(--black);color:var(--black)}
+.filter-toggle-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.product-card{background:var(--white);border-radius:var(--radius);overflow:hidden;transition:all var(--transition);position:relative}
+.product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.product-img-wrap{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--gray-100)}
+.product-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.product-card:hover .product-img-wrap img{transform:scale(1.05)}
+.product-actions{position:absolute;bottom:12px;left:12px;right:12px;display:flex;gap:8px;opacity:0;transform:translateY(8px);transition:all var(--transition)}
+.product-card:hover .product-actions{opacity:1;transform:translateY(0)}
+.pa-btn{flex:1;padding:10px;background:rgba(255,255,255,.95);backdrop-filter:blur(4px);border:none;font-size:.78rem;font-weight:600;color:var(--gray-800);transition:all var(--transition);border-radius:4px}
+.pa-btn:hover{background:var(--black);color:var(--white)}
+.pa-btn:disabled{background:var(--gray-200);color:var(--gray-400);cursor:not-allowed}
+.product-badge{position:absolute;top:12px;left:12px;padding:4px 12px;font-size:.7rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--white);border-radius:2px}
+.product-badge.new{background:var(--black)}
+.product-badge.sale{background:var(--danger)}
+.product-badge.hot{background:var(--accent)}
+.stock-badge{position:absolute;top:12px;left:12px;padding:4px 12px;font-size:.7rem;font-weight:600;letter-spacing:.3px;color:var(--white);border-radius:2px}
+.stock-badge.low{background:var(--accent)}
+.stock-badge.out{background:var(--gray-500)}
+.product-badge + .stock-badge{top:40px}
+.wishlist-btn{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;transition:all var(--transition);border:none}
+.wishlist-btn:hover{background:var(--white);transform:scale(1.1)}
+.wishlist-btn.liked svg{fill:var(--danger);stroke:var(--danger)}
+.wishlist-btn svg{width:18px;height:18px;stroke:var(--gray-600);fill:none;stroke-width:2}
+.product-info{padding:16px}
+.product-brand{font-size:.72rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.product-name{font-size:.9rem;font-weight:500;margin-bottom:8px;color:var(--gray-800)}
+.product-name mark{background:rgba(139,94,60,.2);color:var(--accent-dark);border-radius:2px;padding:0 2px}
+.product-price{display:flex;align-items:center;gap:8px}
+.product-price .current{font-size:1rem;font-weight:700;color:var(--gray-900)}
+.product-price .original{font-size:.82rem;color:var(--gray-400);text-decoration:line-through}
+.product-price .discount{font-size:.75rem;font-weight:600;color:var(--danger)}
+.product-colors{display:flex;gap:6px;margin-top:10px}
+.color-dot{width:14px;height:14px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:border-color var(--transition)}
+.color-dot:hover,.color-dot.active{border-color:var(--gray-400);transform:scale(1.15)}
+
+/* ===== No Results ===== */
+.no-results{text-align:center;padding:80px 20px;grid-column:1/-1;color:var(--gray-400)}
+.no-results svg{width:48px;height:48px;stroke:var(--gray-300);margin:0 auto 16px}
+.no-results p{font-size:1rem;font-weight:500;color:var(--gray-500);margin-bottom:6px}
+.no-results span{font-size:.85rem}
+
+/* ===== Skeleton Loading ===== */
+@keyframes shimmer{0%{background-position:-600px 0}100%{background-position:600px 0}}
+.skeleton-card{background:var(--white);border-radius:var(--radius);overflow:hidden}
+.skeleton-img{aspect-ratio:3/4;background:linear-gradient(90deg,var(--gray-100) 25%,var(--gray-200) 50%,var(--gray-100) 75%);background-size:600px 100%;animation:shimmer 1.4s infinite linear}
+.skeleton-info{padding:16px}
+.skeleton-line{height:12px;border-radius:4px;background:linear-gradient(90deg,var(--gray-100) 25%,var(--gray-200) 50%,var(--gray-100) 75%);background-size:600px 100%;animation:shimmer 1.4s infinite linear;margin-bottom:8px}
+.skeleton-line.short{width:60%}
+.skeleton-line.medium{width:80%}
+.skeleton-line.price{width:40%;height:16px;margin-top:4px}
+
+/* ===== API Error State ===== */
+.api-error{text-align:center;padding:80px 20px;grid-column:1/-1}
+.api-error svg{width:48px;height:48px;stroke:var(--gray-300);margin:0 auto 16px}
+.api-error p{font-size:1rem;font-weight:500;color:var(--gray-500);margin-bottom:6px}
+.api-error span{font-size:.85rem;color:var(--gray-400);display:block;margin-bottom:16px}
+.api-error button{padding:10px 24px;background:var(--black);color:var(--white);font-size:.82rem;font-weight:600;border-radius:var(--radius)}
+
+/* ===== Size Popover ===== */
+.size-popover-overlay{position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+.size-popover-overlay.open{opacity:1;pointer-events:all}
+.size-popover{background:var(--white);border-radius:var(--radius-lg);padding:28px;width:320px;max-width:90vw;transform:scale(.95);transition:transform .2s;box-shadow:var(--shadow-lg)}
+.size-popover-overlay.open .size-popover{transform:scale(1)}
+.size-popover h3{font-family:var(--font-display);font-size:1.1rem;margin-bottom:6px}
+.size-popover .sp-product{font-size:.8rem;color:var(--gray-500);margin-bottom:20px}
+.size-popover .size-options{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.size-popover .size-opt{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--gray-300);font-size:.82rem;font-weight:500;transition:all var(--transition);border-radius:4px}
+.size-popover .size-opt:hover,.size-popover .size-opt.active{border-color:var(--black);background:var(--black);color:var(--white)}
+.size-popover .sp-actions{display:flex;gap:10px}
+.size-popover .sp-confirm{flex:1;padding:12px;background:var(--black);color:var(--white);font-size:.85rem;font-weight:600;border-radius:4px;letter-spacing:.5px}
+.size-popover .sp-cancel{padding:12px 16px;border:1px solid var(--gray-300);font-size:.85rem;color:var(--gray-600);border-radius:4px}
+.size-popover .sp-cancel:hover{border-color:var(--black);color:var(--black)}
+
+/* ===== Lookbook ===== */
+.lookbook{padding:80px 0}
+.lookbook-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.lookbook-card{position:relative;overflow:hidden;border-radius:var(--radius);cursor:pointer}
+.lookbook-card.tall{grid-row:span 2}
+.lookbook-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.lookbook-card:hover img{transform:scale(1.05)}
+.lookbook-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.4) 0%,transparent 50%);opacity:0;transition:opacity var(--transition)}
+.lookbook-card:hover::after{opacity:1}
+.lookbook-info{position:absolute;bottom:0;left:0;right:0;padding:24px;color:var(--white);z-index:1;transform:translateY(10px);opacity:0;transition:all var(--transition)}
+.lookbook-card:hover .lookbook-info{transform:translateY(0);opacity:1}
+.lookbook-info h3{font-family:var(--font-display);font-size:1.3rem;margin-bottom:4px}
+.lookbook-info p{font-size:.82rem;opacity:.85}
+
+/* ===== Features ===== */
+.features{padding:60px 0;background:var(--cream)}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;text-align:center}
+.feature-item .fi-icon{width:48px;height:48px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.feature-item .fi-icon svg{width:32px;height:32px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.feature-item h4{font-size:.9rem;margin-bottom:4px}
+.feature-item p{font-size:.78rem;color:var(--gray-500)}
+
+/* ===== Newsletter ===== */
+.newsletter{padding:80px 0;background:var(--black);color:var(--white);text-align:center}
+.newsletter h2{font-family:var(--font-display);font-size:2rem;margin-bottom:8px}
+.newsletter p{color:var(--gray-400);margin-bottom:32px;font-size:.9rem}
+.newsletter-form{display:flex;max-width:480px;margin:0 auto;gap:0}
+.newsletter-form input{flex:1;padding:14px 20px;border:1px solid var(--gray-700);background:transparent;color:var(--white);font-size:.85rem;outline:none;transition:border-color var(--transition)}
+.newsletter-form input::placeholder{color:var(--gray-500)}
+.newsletter-form input:focus{border-color:var(--accent-light)}
+.newsletter-form button{padding:14px 28px;background:var(--white);color:var(--black);font-weight:600;font-size:.82rem;letter-spacing:.5px;border:none;transition:all var(--transition)}
+.newsletter-form button:hover{background:var(--accent-light);color:var(--white)}
+
+/* ===== Footer ===== */
+.footer{padding:60px 0 32px;background:var(--gray-900);color:var(--gray-400)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand .logo{color:var(--white);margin-bottom:12px;display:inline-block}
+.footer-brand p{font-size:.82rem;line-height:1.7;max-width:280px}
+.footer h4{color:var(--white);font-size:.82rem;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px}
+.footer ul li{margin-bottom:10px}
+.footer ul a{font-size:.82rem;transition:color var(--transition)}
+.footer ul a:hover{color:var(--white)}
+.footer-bottom{border-top:1px solid var(--gray-800);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:.78rem}
+.footer-social{display:flex;gap:16px}
+.footer-social a{width:36px;height:36px;border-radius:50%;border:1px solid var(--gray-700);display:flex;align-items:center;justify-content:center;transition:all var(--transition)}
+.footer-social a:hover{border-color:var(--white);background:var(--white);color:var(--black)}
+.footer-social svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* ===== Cart Drawer ===== */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-drawer{position:fixed;top:0;right:-460px;bottom:0;width:440px;max-width:100vw;background:var(--white);z-index:201;transition:right .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.cart-drawer.open{right:0}
+.cd-header{padding:20px 24px;border-bottom:1px solid var(--gray-200);display:flex;justify-content:space-between;align-items:center}
+.cd-header h3{font-family:var(--font-display);font-size:1.2rem}
+.cd-close{font-size:1.4rem;color:var(--gray-500);padding:4px}
+.cd-body{flex:1;overflow-y:auto;padding:24px}
+.cd-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--gray-100)}
+.cd-item-img{width:80px;height:100px;border-radius:var(--radius);overflow:hidden;flex-shrink:0;background:var(--gray-100)}
+.cd-item-img img{width:100%;height:100%;object-fit:cover}
+.cd-item-info{flex:1}
+.cd-item-brand{font-size:.7rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:.8px}
+.cd-item-name{font-size:.85rem;font-weight:500;margin:2px 0 4px}
+.cd-item-meta{font-size:.75rem;color:var(--gray-500);margin-bottom:8px}
+.cd-item-price{font-weight:600;font-size:.9rem}
+.cd-item-qty{display:flex;align-items:center;gap:12px;margin-top:8px}
+.qty-btn{width:28px;height:28px;border:1px solid var(--gray-300);display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all var(--transition)}
+.qty-btn:hover{border-color:var(--black);background:var(--black);color:var(--white)}
+.cd-remove{color:var(--gray-400);font-size:.75rem;text-decoration:underline;cursor:pointer;margin-top:4px;display:inline-block}
+.cd-remove:hover{color:var(--danger)}
+.cd-footer{padding:20px 24px;border-top:1px solid var(--gray-200)}
+.cd-subtotal{display:flex;justify-content:space-between;margin-bottom:6px;font-size:.85rem}
+.cd-total{display:flex;justify-content:space-between;font-size:1.1rem;font-weight:700;margin-bottom:20px;padding-top:12px;border-top:1px solid var(--gray-200)}
+.cd-checkout{width:100%;padding:16px;background:var(--black);color:var(--white);font-size:.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:all var(--transition)}
+.cd-checkout:hover{background:var(--accent)}
+.cd-empty{text-align:center;padding:60px 0;color:var(--gray-400)}
+.cd-empty svg{width:48px;height:48px;stroke:var(--gray-300);margin-bottom:12px}
+.cd-empty p{font-size:.9rem}
+
+/* ===== Wishlist Drawer ===== */
+.wishlist-drawer{position:fixed;top:0;right:-460px;bottom:0;width:440px;max-width:100vw;background:var(--white);z-index:201;transition:right .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.wishlist-drawer.open{right:0}
+.wd-header{padding:20px 24px;border-bottom:1px solid var(--gray-200);display:flex;justify-content:space-between;align-items:center}
+.wd-header h3{font-family:var(--font-display);font-size:1.2rem}
+.wd-close{font-size:1.4rem;color:var(--gray-500);padding:4px}
+.wd-body{flex:1;overflow-y:auto;padding:24px}
+.wd-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--gray-100);align-items:center}
+.wd-item-img{width:72px;height:90px;border-radius:var(--radius);overflow:hidden;flex-shrink:0;background:var(--gray-100)}
+.wd-item-img img{width:100%;height:100%;object-fit:cover}
+.wd-item-info{flex:1}
+.wd-item-brand{font-size:.7rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:.8px}
+.wd-item-name{font-size:.85rem;font-weight:500;margin:2px 0 6px}
+.wd-item-price{font-weight:600;font-size:.88rem;color:var(--gray-900)}
+.wd-item-actions{display:flex;gap:8px;margin-top:8px}
+.wd-add-cart{padding:6px 14px;background:var(--black);color:var(--white);font-size:.75rem;font-weight:600;border-radius:3px;transition:all var(--transition)}
+.wd-add-cart:hover{background:var(--accent)}
+.wd-remove{font-size:.75rem;color:var(--gray-400);text-decoration:underline;cursor:pointer;padding:6px 0}
+.wd-remove:hover{color:var(--danger)}
+.wd-empty{text-align:center;padding:60px 0;color:var(--gray-400)}
+.wd-empty svg{width:48px;height:48px;stroke:var(--gray-300);margin-bottom:12px}
+.wd-empty p{font-size:.9rem}
+
+/* ===== Quick View Modal ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;opacity:0;pointer-events:none;transition:opacity .3s;display:flex;align-items:center;justify-content:center}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--white);border-radius:var(--radius-lg);max-width:900px;width:90%;max-height:90vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;transform:scale(.95);transition:transform .3s}
+.modal-overlay.open .modal{transform:scale(1)}
+.modal-img{aspect-ratio:3/4;overflow:hidden;border-radius:var(--radius-lg) 0 0 var(--radius-lg)}
+.modal-img img{width:100%;height:100%;object-fit:cover}
+.modal-body{padding:32px;display:flex;flex-direction:column;justify-content:center}
+.modal-body .product-brand{margin-bottom:8px}
+.modal-body h2{font-family:var(--font-display);font-size:1.6rem;margin-bottom:12px}
+.modal-body .product-price{margin-bottom:20px}
+.modal-body .desc{font-size:.85rem;color:var(--gray-500);line-height:1.7;margin-bottom:24px}
+.size-selector{margin-bottom:24px}
+.size-selector label{display:block;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.size-options{display:flex;gap:8px}
+.size-opt{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--gray-300);font-size:.8rem;font-weight:500;transition:all var(--transition)}
+.size-opt:hover,.size-opt.active{border-color:var(--black);background:var(--black);color:var(--white)}
+.modal-actions{display:flex;gap:12px}
+.modal-actions .btn{flex:1}
+.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:1.2rem;box-shadow:var(--shadow)}
+
+/* ===== Toast ===== */
+.toast-wrap{position:fixed;bottom:24px;right:24px;z-index:500;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--gray-900);color:var(--white);padding:14px 24px;border-radius:var(--radius);font-size:.85rem;display:flex;align-items:center;gap:10px;animation:toastSlide .3s ease;box-shadow:var(--shadow-lg)}
+@keyframes toastSlide{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== Checkout Modal ===== */
+.checkout-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;opacity:0;pointer-events:none;transition:opacity .3s;display:flex;align-items:center;justify-content:center;overflow-y:auto;padding:24px}
+.checkout-overlay.open{opacity:1;pointer-events:all}
+.checkout-modal{background:var(--white);border-radius:var(--radius-lg);max-width:720px;width:100%;max-height:90vh;overflow-y:auto;transform:scale(.95);transition:transform .3s;padding:0}
+.checkout-overlay.open .checkout-modal{transform:scale(1)}
+.ck-header{display:flex;justify-content:space-between;align-items:center;padding:24px 32px;border-bottom:1px solid var(--gray-200)}
+.ck-header h2{font-family:var(--font-display);font-size:1.4rem}
+.ck-close{font-size:1.5rem;color:var(--gray-500);background:none;border:none;cursor:pointer;padding:4px 8px}
+
+/* ===== Checkout Steps ===== */
+.ck-steps{display:flex;align-items:center;justify-content:center;padding:20px 32px;border-bottom:1px solid var(--gray-200);gap:0}
+.ck-step{display:flex;align-items:center;gap:10px;flex:1;justify-content:center;position:relative}
+.ck-step:not(:last-child)::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:40%;height:1px;background:var(--gray-200)}
+.ck-step.done::after,.ck-step.active::after{background:var(--black)}
+.ck-step-num{width:28px;height:28px;border-radius:50%;border:2px solid var(--gray-300);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:var(--gray-400);flex-shrink:0;transition:all var(--transition)}
+.ck-step.active .ck-step-num{border-color:var(--black);background:var(--black);color:var(--white)}
+.ck-step.done .ck-step-num{border-color:var(--black);background:var(--black);color:var(--white)}
+.ck-step-label{font-size:.78rem;font-weight:500;color:var(--gray-400);transition:color var(--transition)}
+.ck-step.active .ck-step-label,.ck-step.done .ck-step-label{color:var(--black)}
+
+.ck-body{padding:32px}
+.ck-step-panel{display:none}
+.ck-step-panel.active{display:block}
+.ck-section{margin-bottom:28px}
+.ck-section h3{font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--gray-600);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--gray-200)}
+.ck-form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.ck-form-row.full{grid-template-columns:1fr}
+.ck-input{width:100%;padding:12px 16px;border:1px solid var(--gray-300);border-radius:var(--radius);font-size:.85rem;font-family:inherit;outline:none;transition:border-color var(--transition)}
+.ck-input:focus{border-color:var(--accent)}
+.ck-input::placeholder{color:var(--gray-400)}
+textarea.ck-input{resize:vertical;min-height:60px}
+.ck-payment-options{display:flex;flex-direction:column;gap:10px}
+.ck-payment-opt{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1.5px solid var(--gray-300);border-radius:var(--radius);cursor:pointer;transition:all var(--transition)}
+.ck-payment-opt:hover{border-color:var(--gray-500)}
+.ck-payment-opt.selected{border-color:var(--black);background:var(--gray-100)}
+.ck-payment-opt input[type=radio]{display:none}
+.ck-radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--gray-400);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all var(--transition)}
+.ck-payment-opt.selected .ck-radio{border-color:var(--black)}
+.ck-radio::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--black);transform:scale(0);transition:transform var(--transition)}
+.ck-payment-opt.selected .ck-radio::after{transform:scale(1)}
+.ck-pay-info{flex:1}
+.ck-pay-name{font-size:.88rem;font-weight:600}
+.ck-pay-desc{font-size:.75rem;color:var(--gray-500);margin-top:2px}
+.ck-pay-icon{font-size:1.4rem}
+.ck-summary{background:var(--gray-100);border-radius:var(--radius);padding:20px}
+.ck-summary-row{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:8px;color:var(--gray-600)}
+.ck-summary-row.discount{color:var(--danger)}
+.ck-summary-total{display:flex;justify-content:space-between;font-size:1.1rem;font-weight:700;padding-top:12px;border-top:1px solid var(--gray-300);margin-top:8px}
+
+/* ===== Coupon ===== */
+.coupon-row{display:flex;gap:8px;margin-bottom:16px}
+.coupon-input{flex:1;padding:10px 14px;border:1px solid var(--gray-300);border-radius:var(--radius);font-size:.85rem;font-family:inherit;outline:none;transition:border-color var(--transition)}
+.coupon-input:focus{border-color:var(--accent)}
+.coupon-input::placeholder{color:var(--gray-400)}
+.coupon-apply-btn{padding:10px 16px;background:var(--black);color:var(--white);font-size:.82rem;font-weight:600;border-radius:var(--radius);letter-spacing:.3px;transition:all var(--transition)}
+.coupon-apply-btn:hover{background:var(--accent)}
+.coupon-msg{font-size:.78rem;margin-top:4px}
+.coupon-msg.success{color:#16a34a}
+.coupon-msg.error{color:var(--danger)}
+
+.ck-nav-btns{display:flex;gap:12px;justify-content:flex-end;margin-top:20px}
+.ck-btn-next{padding:12px 28px;background:var(--black);color:var(--white);font-size:.85rem;font-weight:600;border-radius:var(--radius);letter-spacing:.5px;transition:all var(--transition)}
+.ck-btn-next:hover{background:var(--accent)}
+.ck-btn-next:disabled{background:var(--gray-400);cursor:not-allowed}
+.ck-btn-back{padding:12px 20px;border:1px solid var(--gray-300);font-size:.85rem;color:var(--gray-600);border-radius:var(--radius);transition:all var(--transition)}
+.ck-btn-back:hover{border-color:var(--black);color:var(--black)}
+.ck-submit{width:100%;padding:16px;background:var(--black);color:var(--white);font-size:.88rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;border:none;border-radius:var(--radius);cursor:pointer;transition:all var(--transition);margin-top:8px}
+.ck-submit:hover{background:var(--accent)}
+.ck-submit:disabled{background:var(--gray-400);cursor:not-allowed}
+
+/* ===== Order Complete ===== */
+.ck-complete{text-align:center;padding:40px 20px}
+.ck-complete svg{width:56px;height:56px;stroke:#16a34a;margin:0 auto 16px}
+.ck-complete h3{font-family:var(--font-display);font-size:1.4rem;margin-bottom:8px}
+.ck-complete p{color:var(--gray-500);font-size:.9rem}
+
+/* ===== Back to Top ===== */
+.back-to-top{position:fixed;bottom:80px;right:24px;width:48px;height:48px;border-radius:50%;background:var(--black);color:var(--white);display:flex;align-items:center;justify-content:center;z-index:190;box-shadow:var(--shadow-md);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .3s,transform .3s}
+.back-to-top.visible{opacity:1;pointer-events:all;transform:translateY(0)}
+.back-to-top:hover{background:var(--accent);transform:translateY(-3px)}
+.back-to-top svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== Submit Spinner ===== */
+.submit-spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== Responsive ===== */
+@media(max-width:1024px){
+  .hero h1{font-size:2.8rem}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .products-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--white);padding:24px;gap:20px;border-bottom:1px solid var(--gray-200);box-shadow:var(--shadow-md)}
+  .hero{height:70vh;min-height:480px}
+  .hero h1{font-size:2rem}
+  .hero p{font-size:.9rem}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+  .lookbook-grid{grid-template-columns:1fr}
+  .lookbook-card.tall{grid-row:auto}
+  .features-grid{grid-template-columns:repeat(2,1fr);gap:24px}
+  .footer-grid{grid-template-columns:1fr}
+  .modal{grid-template-columns:1fr}
+  .modal-img{border-radius:var(--radius-lg) var(--radius-lg) 0 0;max-height:320px}
+  .section-header h2{font-size:1.5rem}
+  .ck-form-row{grid-template-columns:1fr}
+  .ck-body{padding:20px}
+  .ck-header{padding:16px 20px}
+  .ck-steps{padding:16px 20px}
+  .ck-step-label{display:none}
+  .search-input.open{width:130px}
+}
+@media(max-width:480px){
+  .announcement{font-size:.7rem;padding:8px 12px}
+  .hero h1{font-size:1.6rem}
+  .hero-tag{font-size:.65rem}
+  .products-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .product-info{padding:12px}
+  .product-name{font-size:.8rem}
+  .cat-grid{gap:12px}
+  .cat-label h3{font-size:1rem}
+  .features-grid{grid-template-columns:1fr 1fr}
+  .newsletter-form{flex-direction:column}
+  .newsletter-form button{width:100%}
+  .footer-bottom{flex-direction:column;gap:16px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- Announcement -->
+<div class="announcement">
+  全館免運費活動中 &mdash; 滿 <span>NT$2,000</span> 再享 9 折優惠 | 新會員首購 <span>85 折</span>
+</div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <nav class="nav">
+    <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="#" class="logo">MOD<span>É</span></a>
+    <ul class="nav-links">
+      <li><a href="#categories">新品上市</a></li>
+      <li><a href="#products">全部商品</a></li>
+      <li><a href="#lookbook">穿搭靈感</a></li>
+      <li><a href="#about">品牌故事</a></li>
+    </ul>
+    <div class="nav-icons">
+      <!-- Search -->
+      <div class="search-bar-wrap">
+        <input class="search-input" id="searchInput" type="text" placeholder="搜尋商品..." autocomplete="off">
+        <button class="icon-btn" id="searchBtn" onclick="toggleSearch()">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+      <!-- Wishlist -->
+      <button class="icon-btn" onclick="toggleWishlist()" title="我的收藏">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        <span class="wishlist-nav-badge" id="wishlistNavBadge"></span>
+      </button>
+      <!-- Cart -->
+      <button class="icon-btn" onclick="toggleCart()">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Hero Slider -->
+<section class="hero">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&h=900&fit=crop&q=80" alt="Spring Collection">
+      <div class="hero-overlay">
+        <div class="hero-content">
+          <div class="hero-tag">2026 Spring / Summer</div>
+          <h1>春夏新品<br>優雅綻放</h1>
+          <p>探索本季最新設計，以輕盈面料與柔美色調，詮釋當代女性的自信風采</p>
+          <a href="#products" class="btn btn-white">立即選購</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600&h=900&fit=crop&q=80" alt="Essential Collection">
+      <div class="hero-overlay">
+        <div class="hero-content">
+          <div class="hero-tag">Timeless Essentials</div>
+          <h1>經典不敗<br>百搭單品</h1>
+          <p>精選高品質基本款，打造屬於你的極簡衣櫥</p>
+          <a href="#products" class="btn btn-white">探索系列</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&h=900&fit=crop&q=80" alt="Limited Edition">
+      <div class="hero-overlay">
+        <div class="hero-content">
+          <div class="hero-tag">Limited Edition</div>
+          <h1>限量聯名<br>搶先預購</h1>
+          <p>與國際設計師攜手合作，打造獨一無二的限定系列</p>
+          <a href="#products" class="btn btn-white">搶先看</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-dots">
+    <button class="hero-dot active" onclick="goSlide(0)"></button>
+    <button class="hero-dot" onclick="goSlide(1)"></button>
+    <button class="hero-dot" onclick="goSlide(2)"></button>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="categories" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <h2>精選分類</h2>
+      <p>探索不同風格，找到最適合你的穿搭</p>
+      <div class="divider"></div>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="filterByCategory('tops')">
+        <img src="https://images.unsplash.com/photo-1562572159-4efc207f5aff?w=600&h=800&fit=crop&q=80" alt="上衣">
+        <div class="cat-label"><h3>上衣 / Tops</h3><span>精選上衣系列</span></div>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('dress')">
+        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&h=800&fit=crop&q=80" alt="洋裝">
+        <div class="cat-label"><h3>洋裝 / Dresses</h3><span>優雅洋裝系列</span></div>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('outer')">
+        <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=600&h=800&fit=crop&q=80" alt="外套">
+        <div class="cat-label"><h3>外套 / Outerwear</h3><span>時尚外套系列</span></div>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('accessories')">
+        <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=600&h=800&fit=crop&q=80" alt="配件">
+        <div class="cat-label"><h3>配件 / Accessories</h3><span>精品配件系列</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="section-header">
+      <h2>熱門商品</h2>
+      <p>本季最受歡迎的精選單品</p>
+      <div class="divider"></div>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-toggle-btn" onclick="openFilterSidebar()">
+        <svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+        篩選
+      </button>
+      <button class="filter-btn active" data-cat="all" onclick="handleFilterClick(this,'all')">全部</button>
+      <button class="filter-btn" data-cat="tops" onclick="handleFilterClick(this,'tops')">上衣</button>
+      <button class="filter-btn" data-cat="dress" onclick="handleFilterClick(this,'dress')">洋裝</button>
+      <button class="filter-btn" data-cat="outer" onclick="handleFilterClick(this,'outer')">外套</button>
+      <button class="filter-btn" data-cat="bottom" onclick="handleFilterClick(this,'bottom')">下身</button>
+      <button class="filter-btn" data-cat="accessories" onclick="handleFilterClick(this,'accessories')">配件</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- Lookbook -->
+<section class="lookbook" id="lookbook">
+  <div class="container">
+    <div class="section-header">
+      <h2>穿搭靈感</h2>
+      <p>看看這季的造型提案，找到屬於你的風格</p>
+      <div class="divider"></div>
+    </div>
+    <div class="lookbook-grid">
+      <div class="lookbook-card tall">
+        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&h=1200&fit=crop&q=80" alt="Street Style">
+        <div class="lookbook-info"><h3>都會街頭風格</h3><p>以率性單品打造個性穿搭</p></div>
+      </div>
+      <div class="lookbook-card">
+        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&h=400&fit=crop&q=80" alt="Minimal">
+        <div class="lookbook-info"><h3>法式極簡優雅</h3><p>Less is more 的穿衣哲學</p></div>
+      </div>
+      <div class="lookbook-card">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&h=400&fit=crop&q=80" alt="Bold">
+        <div class="lookbook-info"><h3>夏日繽紛色彩</h3><p>大膽撞色展現自信態度</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features" id="about">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="fi-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <h4>全台免運配送</h4><p>滿 NT$2,000 免運費<br>3-5 個工作天送達</p>
+      </div>
+      <div class="feature-item">
+        <div class="fi-icon"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg></div>
+        <h4>7 天鑑賞期</h4><p>不滿意可退換<br>安心購物保障</p>
+      </div>
+      <div class="feature-item">
+        <div class="fi-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <h4>安全加密付款</h4><p>信用卡 / LINE Pay<br>SSL 全程加密</p>
+      </div>
+      <div class="feature-item">
+        <div class="fi-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <h4>專屬客服</h4><p>線上即時諮詢<br>穿搭建議服務</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter">
+  <div class="container">
+    <h2>訂閱最新消息</h2>
+    <p>搶先收到新品上架通知、獨家優惠與穿搭靈感</p>
+    <form class="newsletter-form" onsubmit="event.preventDefault();showToast('訂閱成功！感謝您的加入')">
+      <input type="email" placeholder="請輸入您的 Email" required>
+      <button type="submit">立即訂閱</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">MOD<span>É</span></a>
+        <p>MODÉ 致力於為都會女性打造兼具質感與風格的時尚服飾，以永續理念出發，選用優質面料與精緻工藝。</p>
+      </div>
+      <div>
+        <h4>購物指南</h4>
+        <ul>
+          <li><a href="#">尺寸對照表</a></li><li><a href="#">運費說明</a></li>
+          <li><a href="#">退換貨政策</a></li><li><a href="#">付款方式</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>關於我們</h4>
+        <ul>
+          <li><a href="#">品牌故事</a></li><li><a href="#">門市資訊</a></li>
+          <li><a href="#">合作提案</a></li><li><a href="#">加入我們</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>客戶服務</h4>
+        <ul>
+          <li><a href="#">常見問題</a></li><li><a href="#">聯絡客服</a></li>
+          <li><a href="#">隱私權政策</a></li><li><a href="#">會員條款</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MODÉ. All rights reserved.</span>
+      <div class="footer-social">
+        <a href="#"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Filter Sidebar Overlay -->
+<div class="filter-overlay" id="filterOverlay" onclick="closeFilterSidebar()"></div>
+<!-- Filter Sidebar -->
+<aside class="filter-sidebar" id="filterSidebar">
+  <div class="filter-sidebar-header">
+    <h3>篩選條件</h3>
+    <button class="filter-close-btn" onclick="closeFilterSidebar()">&times;</button>
+  </div>
+  <!-- Price Range -->
+  <div class="filter-section">
+    <div class="filter-section-title">價格範圍</div>
+    <div class="price-range-wrap">
+      <div class="price-labels">
+        <span id="priceMinLabel">NT$ 0</span>
+        <span id="priceMaxLabel">NT$ 8,000</span>
+      </div>
+      <div class="price-track" id="priceTrack">
+        <div class="price-track-fill" id="priceTrackFill"></div>
+        <input type="range" class="price-slider" id="priceMin" min="0" max="8000" step="100" value="0" oninput="updatePriceRange()">
+        <input type="range" class="price-slider" id="priceMax" min="0" max="8000" step="100" value="8000" oninput="updatePriceRange()">
+      </div>
+    </div>
+  </div>
+  <!-- Category -->
+  <div class="filter-section">
+    <div class="filter-section-title">商品分類</div>
+    <div class="filter-checkbox-list">
+      <label class="filter-checkbox-item"><input type="checkbox" value="tops" onchange="applyFilters()"> 上衣</label>
+      <label class="filter-checkbox-item"><input type="checkbox" value="dress" onchange="applyFilters()"> 洋裝</label>
+      <label class="filter-checkbox-item"><input type="checkbox" value="outer" onchange="applyFilters()"> 外套</label>
+      <label class="filter-checkbox-item"><input type="checkbox" value="bottom" onchange="applyFilters()"> 下身</label>
+      <label class="filter-checkbox-item"><input type="checkbox" value="accessories" onchange="applyFilters()"> 配件</label>
+    </div>
+  </div>
+  <!-- Sizes -->
+  <div class="filter-section">
+    <div class="filter-section-title">尺寸</div>
+    <div class="filter-size-chips">
+      <button class="filter-size-chip" onclick="toggleSizeChip(this,'XS')">XS</button>
+      <button class="filter-size-chip" onclick="toggleSizeChip(this,'S')">S</button>
+      <button class="filter-size-chip" onclick="toggleSizeChip(this,'M')">M</button>
+      <button class="filter-size-chip" onclick="toggleSizeChip(this,'L')">L</button>
+      <button class="filter-size-chip" onclick="toggleSizeChip(this,'XL')">XL</button>
+      <button class="filter-size-chip" onclick="toggleSizeChip(this,'XXL')">XXL</button>
+    </div>
+  </div>
+  <div class="filter-actions">
+    <button class="filter-reset-btn" onclick="resetFilters()">重設</button>
+    <button class="filter-apply-btn" onclick="applyFilters();closeFilterSidebar()">套用篩選</button>
+  </div>
+</aside>
+
+<!-- Cart Drawer -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cd-header">
+    <h3>購物袋</h3>
+    <button class="cd-close" onclick="toggleCart()">&times;</button>
+  </div>
+  <div class="cd-body" id="cartBody"></div>
+  <div class="cd-footer" id="cartFooter" style="display:none">
+    <div class="cd-subtotal"><span>小計</span><span id="cdSubtotal"></span></div>
+    <div class="cd-subtotal"><span>運費</span><span>免運費</span></div>
+    <div class="cd-total"><span>合計</span><span id="cdTotal"></span></div>
+    <button class="cd-checkout" onclick="checkout()">前往結帳</button>
+  </div>
+</div>
+
+<!-- Wishlist Drawer -->
+<div class="wishlist-drawer" id="wishlistDrawer">
+  <div class="wd-header">
+    <h3>我的收藏</h3>
+    <button class="wd-close" onclick="toggleWishlist()">&times;</button>
+  </div>
+  <div class="wd-body" id="wishlistBody"></div>
+</div>
+
+<!-- Quick View Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+  <div class="modal" id="quickViewModal" onclick="event.stopPropagation()"></div>
+</div>
+
+<!-- Size Popover -->
+<div class="size-popover-overlay" id="sizePopoverOverlay">
+  <div class="size-popover" id="sizePopover">
+    <h3>選擇尺寸</h3>
+    <p class="sp-product" id="spProductName"></p>
+    <div class="size-options" id="spSizeOptions"></div>
+    <div class="sp-actions">
+      <button class="sp-cancel" onclick="closeSizePopover()">取消</button>
+      <button class="sp-confirm" onclick="confirmAddToCart()">加入購物袋</button>
+    </div>
+  </div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="checkout-overlay" id="checkoutOverlay" onclick="closeCheckout()">
+  <div class="checkout-modal" onclick="event.stopPropagation()">
+    <div class="ck-header">
+      <h2>結帳</h2>
+      <button class="ck-close" onclick="closeCheckout()">&times;</button>
+    </div>
+    <!-- Steps -->
+    <div class="ck-steps" id="ckSteps">
+      <div class="ck-step active" id="ckStep1">
+        <div class="ck-step-num">1</div>
+        <div class="ck-step-label">填寫資料</div>
+      </div>
+      <div class="ck-step" id="ckStep2">
+        <div class="ck-step-num">2</div>
+        <div class="ck-step-label">付款確認</div>
+      </div>
+      <div class="ck-step" id="ckStep3">
+        <div class="ck-step-num">3</div>
+        <div class="ck-step-label">完成</div>
+      </div>
+    </div>
+    <div class="ck-body">
+      <!-- Step 1: Address Info -->
+      <div class="ck-step-panel active" id="ckPanel1">
+        <div class="ck-section">
+          <h3>收件資訊</h3>
+          <div class="ck-form-row">
+            <input class="ck-input" type="text" placeholder="收件人姓名" id="ckName">
+            <input class="ck-input" type="tel" placeholder="手機號碼" id="ckPhone">
+          </div>
+          <div class="ck-form-row full">
+            <input class="ck-input" type="email" placeholder="電子信箱" id="ckEmail">
+          </div>
+          <div class="ck-form-row">
+            <select class="ck-input" id="ckCity">
+              <option value="">選擇縣市</option>
+              <option>台北市</option><option>新北市</option><option>桃園市</option><option>台中市</option>
+              <option>台南市</option><option>高雄市</option><option>基隆市</option><option>新竹市</option>
+              <option>新竹縣</option><option>苗栗縣</option><option>彰化縣</option><option>南投縣</option>
+              <option>雲林縣</option><option>嘉義市</option><option>嘉義縣</option><option>屏東縣</option>
+              <option>宜蘭縣</option><option>花蓮縣</option><option>台東縣</option><option>澎湖縣</option>
+            </select>
+            <input class="ck-input" type="text" placeholder="郵遞區號" id="ckZip">
+          </div>
+          <div class="ck-form-row full">
+            <input class="ck-input" type="text" placeholder="詳細地址" id="ckAddr">
+          </div>
+          <div class="ck-form-row full">
+            <textarea class="ck-input" placeholder="備註（選填）" id="ckNote"></textarea>
+          </div>
+        </div>
+        <div class="ck-nav-btns">
+          <button class="ck-btn-next" onclick="goToStep(2)">下一步：付款方式</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Payment + Summary -->
+      <div class="ck-step-panel" id="ckPanel2">
+        <div class="ck-section">
+          <h3>付款方式</h3>
+          <div class="ck-payment-options" id="ckPayments">
+            <label class="ck-payment-opt selected" onclick="selectPayment(this)">
+              <input type="radio" name="payment" value="credit" checked>
+              <span class="ck-radio"></span>
+              <div class="ck-pay-info"><div class="ck-pay-name">信用卡／綠界</div><div class="ck-pay-desc">VISA / Mastercard / JCB（ECPay 金流）</div></div>
+              <span class="ck-pay-icon">&#128179;</span>
+            </label>
+            <label class="ck-payment-opt" onclick="selectPayment(this)">
+              <input type="radio" name="payment" value="linepay">
+              <span class="ck-radio"></span>
+              <div class="ck-pay-info"><div class="ck-pay-name">LINE Pay</div><div class="ck-pay-desc">使用 LINE Pay 快速結帳</div></div>
+              <span class="ck-pay-icon">&#128994;</span>
+            </label>
+            <label class="ck-payment-opt" onclick="selectPayment(this)">
+              <input type="radio" name="payment" value="atm">
+              <span class="ck-radio"></span>
+              <div class="ck-pay-info"><div class="ck-pay-name">ATM 轉帳</div><div class="ck-pay-desc">下單後提供轉帳帳號</div></div>
+              <span class="ck-pay-icon">&#127974;</span>
+            </label>
+            <label class="ck-payment-opt" onclick="selectPayment(this)">
+              <input type="radio" name="payment" value="cod">
+              <span class="ck-radio"></span>
+              <div class="ck-pay-info"><div class="ck-pay-name">貨到付款</div><div class="ck-pay-desc">收到商品時再付款（加收 NT$30 手續費）</div></div>
+              <span class="ck-pay-icon">&#128230;</span>
+            </label>
+          </div>
+        </div>
+        <div class="ck-section">
+          <h3>優惠碼</h3>
+          <div class="coupon-row">
+            <input class="coupon-input" type="text" id="couponInput" placeholder="輸入優惠碼（如 NEW85）">
+            <button class="coupon-apply-btn" onclick="applyCoupon()">套用</button>
+          </div>
+          <div class="coupon-msg" id="couponMsg"></div>
+        </div>
+        <div class="ck-section">
+          <h3>訂單摘要</h3>
+          <div class="ck-summary" id="ckSummary"></div>
+        </div>
+        <div class="ck-nav-btns">
+          <button class="ck-btn-back" onclick="goToStep(1)">上一步</button>
+          <button class="ck-btn-next" id="submitBtn" onclick="submitOrder()">確認下單</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Done (COD only — payment redirect otherwise) -->
+      <div class="ck-step-panel" id="ckPanel3">
+        <div class="ck-complete">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#16a34a" stroke-width="2"/><path d="M8 12l3 3 5-5" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>訂單已成功送出！</h3>
+          <p id="ckCompleteMsg">感謝您的購買，我們將盡快為您處理訂單。</p>
+        </div>
+        <div class="ck-nav-btns" style="justify-content:center;margin-top:0">
+          <button class="ck-btn-next" onclick="closeCheckout()">繼續購物</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到頂端">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+// ===== API-driven State =====
+let allProducts = [];          // populated by API
+let cart = [];
+let wishlist = [];
+let currentSlide = 0;
+let currentFilter = 'all';
+let searchQuery = '';
+let searchDebounceTimer = null;
+let filterPriceMin = 0;
+let filterPriceMax = 8000;
+let filterCategories = [];
+let filterSizes = [];
+let pendingAddId = null;
+let couponCode = '';
+let couponDiscount = 0;
+let checkoutStep = 1;
+let searchOpen = false;
+
+// ===== Coupons =====
+const COUPONS = {
+  'NEW85':    { type: 'pct',  val: 0.15, label: '新會員 85 折' },
+  'MEMBER10': { type: 'flat', val: 100,  label: '會員 NT$100 折抵' },
+  'VIP20':    { type: 'pct',  val: 0.20, label: 'VIP 會員 8 折' }
+};
+
+// ===== localStorage =====
+function saveCart()    { try { localStorage.setItem('mode_cart', JSON.stringify(cart)); } catch(e){} }
+function loadCart()    { try { const d = localStorage.getItem('mode_cart'); if(d) cart = JSON.parse(d); } catch(e){ cart=[]; } }
+function saveWishlist(){ try { localStorage.setItem('mode_wishlist', JSON.stringify(wishlist)); } catch(e){} }
+function loadWishlist(){ try { const d = localStorage.getItem('mode_wishlist'); if(d) wishlist = JSON.parse(d); } catch(e){ wishlist=[]; } }
+
+// ===== Skeleton =====
+function showSkeleton() {
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = Array(8).fill(0).map(() => `
+    <div class="skeleton-card">
+      <div class="skeleton-img"></div>
+      <div class="skeleton-info">
+        <div class="skeleton-line short"></div>
+        <div class="skeleton-line medium"></div>
+        <div class="skeleton-line price"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== API: Load Products =====
+async function loadProducts(params = {}) {
+  showSkeleton();
+  try {
+    const qs = new URLSearchParams();
+    if (params.search)   qs.set('search', params.search);
+    if (params.category && params.category !== 'all') qs.set('category', params.category);
+    const url = '/api/products' + (qs.toString() ? '?' + qs.toString() : '');
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    allProducts = await res.json();
+    renderProducts();
+  } catch (err) {
+    console.error('Failed to load products:', err);
+    showProductsError();
+  }
+}
+
+function showProductsError() {
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = `
+    <div class="api-error">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <p>無法載入商品資料</p>
+      <span>請確認網路連線後再試</span>
+      <button onclick="loadProducts({category:currentFilter,search:searchQuery})">重新載入</button>
+    </div>`;
+}
+
+// ===== Render Products (from allProducts cache) =====
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+
+  // Client-side price + size filtering on top of server results
+  let filtered = allProducts.filter(p => {
+    if (p.price < filterPriceMin || p.price > filterPriceMax) return false;
+    if (filterSizes.length > 0 && !filterSizes.some(s => p.sizes && p.sizes.includes(s))) return false;
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="no-results">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <p>找不到符合的商品</p>
+      <span>請嘗試其他搜尋詞或調整篩選條件</span>
+    </div>`;
+    return;
+  }
+
+  const isInWishlist = (id) => wishlist.some(w => w.id === id);
+  grid.innerHTML = filtered.map(p => {
+    const isOut = p.stock === 0;
+    const isLow = p.stock > 0 && p.stock <= 10;
+    const origPrice = p.originalPrice || p.oldPrice || null;
+    const discount  = origPrice ? Math.round((1 - p.price / origPrice) * 100) : 0;
+    const colors    = p.colors || [];
+    const sizes     = p.sizes  || [];
+    const highlightName = searchQuery
+      ? p.name.replace(new RegExp('(' + searchQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>')
+      : p.name;
+    return `
+    <div class="product-card" data-id="${p.id}" style="${isOut ? 'opacity:.7' : ''}">
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        ${p.badge ? `<span class="product-badge ${p.badge}">${{new:'NEW',sale:'SALE',hot:'HOT'}[p.badge]||p.badge.toUpperCase()}</span>` : ''}
+        ${isOut ? `<span class="stock-badge out ${p.badge ? 'mt' : ''}">已售完</span>` : isLow ? `<span class="stock-badge low ${p.badge ? 'mt' : ''}">剩餘 ${p.stock} 件</span>` : ''}
+        <button class="wishlist-btn ${isInWishlist(p.id) ? 'liked' : ''}" onclick="toggleWishlistItem(${p.id},this)">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </button>
+        <div class="product-actions">
+          <button class="pa-btn" onclick="openSizePopover(${p.id})" ${isOut ? 'disabled' : ''}>${isOut ? '已售完' : '加入購物袋'}</button>
+          <button class="pa-btn" onclick="openQuickView(${p.id})">快速瀏覽</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">${p.brand}</div>
+        <div class="product-name">${highlightName}</div>
+        <div class="product-price">
+          <span class="current">NT$ ${p.price.toLocaleString()}</span>
+          ${origPrice ? `<span class="original">NT$ ${origPrice.toLocaleString()}</span><span class="discount">-${discount}%</span>` : ''}
+        </div>
+        ${colors.length ? `<div class="product-colors">${colors.map((c,i) => `<span class="color-dot ${i===0?'active':''}" style="background:${c}" onclick="event.stopPropagation();this.parentElement.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('active'));this.classList.add('active')"></span>`).join('')}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== Filter Bar (API-backed) =====
+function handleFilterClick(btn, cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = cat;
+  // sync sidebar checkboxes
+  document.querySelectorAll('.filter-checkbox-list input[type=checkbox]').forEach(cb => {
+    cb.checked = (cat !== 'all' && cb.value === cat);
+  });
+  filterCategories = cat === 'all' ? [] : [cat];
+  loadProducts({ category: cat, search: searchQuery });
+}
+
+// Called from category cards in the hero section
+function filterByCategory(cat) {
+  currentFilter = cat;
+  const btn = document.querySelector(`.filter-btn[data-cat="${cat}"]`);
+  if (btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+  loadProducts({ category: cat, search: searchQuery });
+}
+
+// ===== Filter Sidebar =====
+function openFilterSidebar() {
+  document.getElementById('filterSidebar').classList.add('open');
+  document.getElementById('filterOverlay').classList.add('open');
+}
+function closeFilterSidebar() {
+  document.getElementById('filterSidebar').classList.remove('open');
+  document.getElementById('filterOverlay').classList.remove('open');
+}
+function updatePriceRange() {
+  let min = parseInt(document.getElementById('priceMin').value);
+  let max = parseInt(document.getElementById('priceMax').value);
+  if (min > max) { const t=min; min=max; max=t; }
+  filterPriceMin = min;
+  filterPriceMax = max;
+  document.getElementById('priceMinLabel').textContent = 'NT$ ' + min.toLocaleString();
+  document.getElementById('priceMaxLabel').textContent = 'NT$ ' + max.toLocaleString();
+  const pct_min = (min/8000)*100;
+  const pct_max = (max/8000)*100;
+  document.getElementById('priceTrackFill').style.left  = pct_min + '%';
+  document.getElementById('priceTrackFill').style.width = (pct_max - pct_min) + '%';
+  renderProducts(); // client-side price filter on cached results
+}
+function toggleSizeChip(btn, size) {
+  btn.classList.toggle('active');
+  if (btn.classList.contains('active')) {
+    if (!filterSizes.includes(size)) filterSizes.push(size);
+  } else {
+    filterSizes = filterSizes.filter(s => s !== size);
+  }
+  renderProducts(); // client-side size filter on cached results
+}
+function applyFilters() {
+  const checked = Array.from(document.querySelectorAll('.filter-checkbox-list input:checked')).map(cb => cb.value);
+  filterCategories = checked;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  const newCat = filterCategories.length === 1 ? filterCategories[0] : 'all';
+  currentFilter = newCat;
+  const matchBtn = document.querySelector(`.filter-btn[data-cat="${newCat}"]`);
+  if (matchBtn) matchBtn.classList.add('active');
+  loadProducts({ category: newCat, search: searchQuery });
+}
+function resetFilters() {
+  filterPriceMin = 0; filterPriceMax = 8000;
+  filterCategories = []; filterSizes = [];
+  document.getElementById('priceMin').value = 0;
+  document.getElementById('priceMax').value = 8000;
+  document.getElementById('priceMinLabel').textContent = 'NT$ 0';
+  document.getElementById('priceMaxLabel').textContent = 'NT$ 8,000';
+  document.getElementById('priceTrackFill').style.left  = '0%';
+  document.getElementById('priceTrackFill').style.width = '100%';
+  document.querySelectorAll('.filter-checkbox-list input').forEach(cb => cb.checked = false);
+  document.querySelectorAll('.filter-size-chip').forEach(ch => ch.classList.remove('active'));
+  currentFilter = 'all';
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  const allBtn = document.querySelector('.filter-btn[data-cat="all"]');
+  if (allBtn) allBtn.classList.add('active');
+  loadProducts({});
+}
+
+// ===== Search =====
+function toggleSearch() {
+  const inp = document.getElementById('searchInput');
+  searchOpen = !searchOpen;
+  inp.classList.toggle('open', searchOpen);
+  if (searchOpen) { inp.focus(); }
+  else { inp.value = ''; searchQuery = ''; loadProducts({ category: currentFilter }); }
+}
+
+// ===== Wishlist =====
+function toggleWishlistItem(id, btn) {
+  const p = allProducts.find(x => x.id === id);
+  // If product not currently in allProducts (e.g. filtered out), pull from wishlist cache
+  const productData = p || wishlist.find(w => w.id === id);
+  const idx = wishlist.findIndex(w => w.id === id);
+  if (idx >= 0) {
+    wishlist.splice(idx, 1);
+    if (btn) btn.classList.remove('liked');
+    showToast('已取消收藏');
+  } else {
+    if (productData) wishlist.push(productData);
+    if (btn) btn.classList.add('liked');
+    showToast('已加入收藏');
+  }
+  saveWishlist();
+  updateWishlistBadge();
+  renderWishlistDrawer();
+}
+function updateWishlistBadge() {
+  const badge = document.getElementById('wishlistNavBadge');
+  badge.textContent = wishlist.length;
+  badge.style.display = wishlist.length > 0 ? 'flex' : 'none';
+}
+function toggleWishlist() {
+  const drawer  = document.getElementById('wishlistDrawer');
+  const overlay = document.getElementById('cartOverlay');
+  const isOpen  = drawer.classList.contains('open');
+  if (!isOpen) {
+    document.getElementById('cartDrawer').classList.remove('open');
+    overlay.classList.add('open');
+    drawer.classList.add('open');
+    overlay.onclick = () => { drawer.classList.remove('open'); overlay.classList.remove('open'); overlay.onclick = toggleCart; };
+  } else {
+    drawer.classList.remove('open');
+    overlay.classList.remove('open');
+    overlay.onclick = toggleCart;
+  }
+  renderWishlistDrawer();
+}
+function renderWishlistDrawer() {
+  const body = document.getElementById('wishlistBody');
+  if (wishlist.length === 0) {
+    body.innerHTML = `<div class="wd-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg><p>收藏清單是空的</p></div>`;
+    return;
+  }
+  body.innerHTML = wishlist.map(p => `
+    <div class="wd-item">
+      <div class="wd-item-img"><img src="${p.img}" alt="${p.name}"></div>
+      <div class="wd-item-info">
+        <div class="wd-item-brand">${p.brand}</div>
+        <div class="wd-item-name">${p.name}</div>
+        <div class="wd-item-price">NT$ ${p.price.toLocaleString()}</div>
+        <div class="wd-item-actions">
+          <button class="wd-add-cart" onclick="openSizePopover(${p.id})">加入購物袋</button>
+          <button class="wd-remove" onclick="toggleWishlistItem(${p.id})">移除</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== Size Popover =====
+function openSizePopover(id) {
+  // Search allProducts first, then wishlist cache
+  const p = allProducts.find(x => x.id === id) || wishlist.find(x => x.id === id);
+  if (!p || p.stock === 0) return;
+  pendingAddId = id;
+  document.getElementById('spProductName').textContent = p.name;
+  const opts  = document.getElementById('spSizeOptions');
+  const sizes = p.sizes || ['XS','S','M','L','XL'];
+  opts.innerHTML = sizes.map((s,i) => `<button class="size-opt ${i===0?'active':''}" onclick="selectPopoverSize(this)">${s}</button>`).join('');
+  document.getElementById('sizePopoverOverlay').classList.add('open');
+}
+function selectPopoverSize(btn) {
+  document.querySelectorAll('#spSizeOptions .size-opt').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function closeSizePopover() {
+  document.getElementById('sizePopoverOverlay').classList.remove('open');
+  pendingAddId = null;
+}
+function confirmAddToCart() {
+  if (!pendingAddId) return;
+  const activeSize = document.querySelector('#spSizeOptions .size-opt.active');
+  const size = activeSize ? activeSize.textContent : 'M';
+  addToCart(pendingAddId, size);
+  closeSizePopover();
+}
+document.getElementById('sizePopoverOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeSizePopover();
+});
+
+// ===== Quick View =====
+function openQuickView(id) {
+  const p = allProducts.find(x => x.id === id);
+  if (!p) return;
+  const origPrice = p.originalPrice || p.oldPrice || null;
+  const discount  = origPrice ? Math.round((1 - p.price / origPrice) * 100) : 0;
+  const modal = document.getElementById('quickViewModal');
+  modal.innerHTML = `
+    <div class="modal-img"><img src="${p.img}" alt="${p.name}"></div>
+    <div class="modal-body">
+      <div class="product-brand">${p.brand}</div>
+      <h2>${p.name}</h2>
+      <div class="product-price">
+        <span class="current" style="font-size:1.3rem">NT$ ${p.price.toLocaleString()}</span>
+        ${origPrice ? `<span class="original">NT$ ${origPrice.toLocaleString()}</span><span class="discount">-${discount}%</span>` : ''}
+      </div>
+      <p class="desc">${p.description || ''}</p>
+      <div class="size-selector">
+        <label>尺寸</label>
+        <div class="size-options" id="modalSizeOpts">
+          ${(p.sizes||['XS','S','M','L','XL']).map((s,i) => `<button class="size-opt ${i===0?'active':''}" onclick="this.parentElement.querySelectorAll('.size-opt').forEach(b=>b.classList.remove('active'));this.classList.add('active')">${s}</button>`).join('')}
+        </div>
+      </div>
+      ${(p.colors||[]).length ? `<div class="product-colors" style="margin-bottom:24px">${p.colors.map((c,i) => `<span class="color-dot ${i===0?'active':''}" style="background:${c};width:20px;height:20px" onclick="this.parentElement.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('active'));this.classList.add('active')"></span>`).join('')}</div>` : ''}
+      ${p.stock===0 ? `<p style="color:var(--gray-500);font-size:.85rem;margin-bottom:16px">此商品目前已售完</p>` : p.stock<=10 ? `<p style="color:var(--accent);font-size:.82rem;margin-bottom:16px">剩餘 ${p.stock} 件，把握機會！</p>` : ''}
+      <div class="modal-actions">
+        <button class="btn btn-black" ${p.stock===0?'disabled style="opacity:.5;cursor:not-allowed"':''} onclick="addToCartFromModal(${p.id})">加入購物袋</button>
+        <button class="btn btn-outline" onclick="closeModal()">繼續逛逛</button>
+      </div>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function addToCartFromModal(id) {
+  const activeSize = document.querySelector('#modalSizeOpts .size-opt.active');
+  const size = activeSize ? activeSize.textContent : 'M';
+  addToCart(id, size);
+  closeModal();
+}
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+
+// ===== Cart =====
+function addToCart(id, size) {
+  size = size || 'M';
+  const p = allProducts.find(x => x.id === id) || wishlist.find(x => x.id === id);
+  if (!p || p.stock === 0) return;
+  const existing = cart.find(x => x.id === id && x.size === size);
+  if (existing) {
+    existing.qty++;
+  } else {
+    // Store a normalized cart item shape
+    cart.push({
+      id:    p.id,
+      name:  p.name,
+      brand: p.brand,
+      price: p.price,
+      size,
+      color: (p.colors && p.colors[0]) || '',
+      qty:   1,
+      img:   p.img
+    });
+  }
+  saveCart();
+  updateCart();
+  showToast(`已將「${p.name}」(${size}) 加入購物袋`);
+}
+function removeFromCart(id, size) {
+  cart = cart.filter(x => !(x.id === id && x.size === size));
+  saveCart(); updateCart();
+}
+function changeQty(id, size, d) {
+  const item = cart.find(x => x.id === id && x.size === size);
+  if (!item) return;
+  item.qty += d;
+  if (item.qty <= 0) cart = cart.filter(x => !(x.id === id && x.size === size));
+  saveCart(); updateCart();
+}
+function updateCart() {
+  const count = cart.reduce((s,i) => s + i.qty, 0);
+  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  document.getElementById('cartBadge').textContent = count;
+  const body   = document.getElementById('cartBody');
+  const footer = document.getElementById('cartFooter');
+  if (cart.length === 0) {
+    body.innerHTML = `<div class="cd-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><p>購物袋是空的</p></div>`;
+    footer.style.display = 'none';
+  } else {
+    body.innerHTML = cart.map(item => `
+      <div class="cd-item">
+        <div class="cd-item-img"><img src="${item.img}" alt="${item.name}"></div>
+        <div class="cd-item-info">
+          <div class="cd-item-brand">${item.brand}</div>
+          <div class="cd-item-name">${item.name}</div>
+          <div class="cd-item-meta">尺寸: ${item.size}</div>
+          <div class="cd-item-price">NT$ ${(item.price * item.qty).toLocaleString()}</div>
+          <div class="cd-item-qty">
+            <button class="qty-btn" onclick="changeQty(${item.id},'${item.size}',-1)">&minus;</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id},'${item.size}',1)">+</button>
+          </div>
+          <span class="cd-remove" onclick="removeFromCart(${item.id},'${item.size}')">移除</span>
+        </div>
+      </div>`).join('');
+    footer.style.display = 'block';
+    document.getElementById('cdSubtotal').textContent = `NT$ ${total.toLocaleString()}`;
+    document.getElementById('cdTotal').textContent     = `NT$ ${total.toLocaleString()}`;
+  }
+}
+function toggleCart() {
+  document.getElementById('cartOverlay').classList.toggle('open');
+  document.getElementById('cartDrawer').classList.toggle('open');
+  document.getElementById('wishlistDrawer').classList.remove('open');
+  document.getElementById('cartOverlay').onclick = toggleCart;
+}
+function checkout() {
+  if (cart.length === 0) return;
+  toggleCart();
+  couponCode = ''; couponDiscount = 0;
+  const ci = document.getElementById('couponInput');
+  const cm = document.getElementById('couponMsg');
+  if (ci) ci.value = '';
+  if (cm) cm.textContent = '';
+  goToStep(1);
+  document.getElementById('checkoutOverlay').classList.add('open');
+}
+
+// ===== Checkout Steps =====
+function goToStep(n) {
+  if (n === 2) {
+    const name  = document.getElementById('ckName').value.trim();
+    const phone = document.getElementById('ckPhone').value.trim();
+    const city  = document.getElementById('ckCity').value;
+    const addr  = document.getElementById('ckAddr').value.trim();
+    if (!name || !phone || !city || !addr) {
+      showToast('請填寫完整的收件資訊');
+      return;
+    }
+    buildOrderSummary();
+  }
+  checkoutStep = n;
+  document.querySelectorAll('.ck-step-panel').forEach((p,i) => p.classList.toggle('active', i+1 === n));
+  document.querySelectorAll('.ck-step').forEach((s,i) => {
+    s.classList.remove('active','done');
+    if (i+1 === n) s.classList.add('active');
+    else if (i+1 < n) s.classList.add('done');
+  });
+  document.querySelector('.checkout-modal').scrollTop = 0;
+}
+function closeCheckout() {
+  document.getElementById('checkoutOverlay').classList.remove('open');
+}
+
+// ===== Coupon =====
+function applyCoupon() {
+  const code = document.getElementById('couponInput').value.trim().toUpperCase();
+  const msg  = document.getElementById('couponMsg');
+  if (!code) { msg.className='coupon-msg error'; msg.textContent='請輸入優惠碼'; return; }
+  const c = COUPONS[code];
+  if (!c) {
+    msg.className='coupon-msg error'; msg.textContent='無效的優惠碼';
+    couponCode=''; couponDiscount=0; buildOrderSummary(); return;
+  }
+  couponCode = code;
+  const subtotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  couponDiscount = c.type==='pct' ? Math.round(subtotal * c.val) : c.val;
+  msg.className='coupon-msg success';
+  msg.textContent=`優惠碼套用成功：${c.label}，折扣 NT$ ${couponDiscount.toLocaleString()}`;
+  buildOrderSummary();
+}
+function buildOrderSummary() {
+  const subtotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  const count    = cart.reduce((s,i) => s + i.qty, 0);
+  const isCod    = document.querySelector('input[name="payment"]:checked')?.value === 'cod';
+  const fee      = isCod ? 30 : 0;
+  const total    = subtotal - couponDiscount + fee;
+  const summary  = document.getElementById('ckSummary');
+  summary.innerHTML =
+    cart.map(item => `<div class="ck-summary-row"><span>${item.name} × ${item.qty} (${item.size})</span><span>NT$ ${(item.price * item.qty).toLocaleString()}</span></div>`).join('') +
+    `<div class="ck-summary-row"><span>運費</span><span>免運費</span></div>` +
+    (fee ? `<div class="ck-summary-row"><span>貨到付款手續費</span><span>NT$ ${fee}</span></div>` : '') +
+    (couponDiscount > 0 ? `<div class="ck-summary-row discount"><span>優惠折扣 (${couponCode})</span><span>- NT$ ${couponDiscount.toLocaleString()}</span></div>` : '') +
+    `<div class="ck-summary-total"><span>合計（${count} 件）</span><span>NT$ ${total.toLocaleString()}</span></div>`;
+}
+function selectPayment(el) {
+  document.querySelectorAll('.ck-payment-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  el.querySelector('input[type=radio]').checked = true;
+  // Refresh summary to recalculate COD fee
+  if (document.getElementById('ckSummary').innerHTML) buildOrderSummary();
+}
+
+// ===== Submit Order (POST /api/orders) =====
+async function submitOrder() {
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="submit-spinner"></span>處理中...';
+
+  const subtotal  = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  const payment   = document.querySelector('input[name="payment"]:checked')?.value || 'credit';
+  const isCod     = payment === 'cod';
+  const fee       = isCod ? 30 : 0;
+  const total     = subtotal - couponDiscount + fee;
+  const count     = cart.reduce((s,i) => s + i.qty, 0);
+
+  const customer = {
+    name:  document.getElementById('ckName').value.trim(),
+    phone: document.getElementById('ckPhone').value.trim(),
+    email: document.getElementById('ckEmail').value.trim(),
+    city:  document.getElementById('ckCity').value,
+    zip:   document.getElementById('ckZip').value.trim(),
+    address: document.getElementById('ckAddr').value.trim(),
+    note:  document.getElementById('ckNote').value.trim()
+  };
+
+  const payload = {
+    customer,
+    items:    cart.map(i => ({ id:i.id, name:i.name, brand:i.brand, price:i.price, size:i.size, color:i.color, qty:i.qty, img:i.img })),
+    payment,
+    coupon:   couponCode || null,
+    subtotal,
+    discount: couponDiscount,
+    total
+  };
+
+  try {
+    const res = await fetch('/api/orders', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const orderId = data.orderId || data.id || data._id || '';
+
+    // Clear cart
+    cart = []; saveCart(); updateCart();
+    couponCode = ''; couponDiscount = 0;
+    ['ckName','ckPhone','ckEmail','ckZip','ckAddr','ckNote'].forEach(id => {
+      const el = document.getElementById(id); if(el) el.value = '';
+    });
+    document.getElementById('ckCity').value = '';
+
+    if (payment === 'cod') {
+      // Stay on page, show success step
+      document.getElementById('ckCompleteMsg').textContent =
+        `感謝您的購買！訂單金額 NT$ ${total.toLocaleString()}（${count} 件），我們將盡快為您安排出貨。訂單編號：${orderId}`;
+      goToStep(3);
+    } else {
+      // Redirect to ECPay checkout
+      closeCheckout();
+      showToast('訂單建立成功，正在跳轉至付款頁面...');
+      setTimeout(() => {
+        window.location.href = `/checkout/ecpay/${orderId}`;
+      }, 800);
+    }
+  } catch (err) {
+    console.error('Order submission failed:', err);
+    showToast('訂單送出失敗，請稍後再試');
+    btn.disabled = false;
+    btn.textContent = '確認下單';
+  }
+}
+
+// ===== ECPay Return Detection =====
+function checkECPayReturn() {
+  const params = new URLSearchParams(window.location.search);
+  const orderId = params.get('id');
+  if (orderId) {
+    // Clean URL without reload
+    const cleanUrl = window.location.pathname;
+    window.history.replaceState({}, '', cleanUrl);
+    // Show success toast after a short delay so the page settles
+    setTimeout(() => {
+      showToast(`付款成功！訂單 ${orderId} 已確認，感謝您的購買`);
+    }, 600);
+  }
+}
+
+// ===== Hero Slider =====
+function goSlide(n) {
+  currentSlide = n;
+  document.getElementById('heroSlides').style.transform = `translateX(-${n * (100/3)}%)`;
+  document.querySelectorAll('.hero-dot').forEach((d,i) => d.classList.toggle('active', i === n));
+}
+setInterval(() => goSlide((currentSlide + 1) % 3), 5000);
+
+// ===== Toast =====
+function showToast(msg, type) {
+  const wrap = document.getElementById('toastWrap');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  const iconColor = type === 'error' ? '#ef4444' : '#10b981';
+  t.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${iconColor}" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> ${msg}`;
+  wrap.appendChild(t);
+  setTimeout(() => { t.style.opacity='0'; t.style.transform='translateY(12px)'; t.style.transition='.3s'; }, 2800);
+  setTimeout(() => t.remove(), 3100);
+}
+
+// ===== Header scroll + back-to-top =====
+window.addEventListener('scroll', () => {
+  document.getElementById('header').classList.toggle('scrolled', window.scrollY > 10);
+  document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 400);
+});
+
+// ===== Price Track Fill init =====
+function initPriceTrack() {
+  document.getElementById('priceTrackFill').style.left  = '0%';
+  document.getElementById('priceTrackFill').style.width = '100%';
+}
+
+// ===== Search input with debounce → API =====
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('searchInput').addEventListener('input', function() {
+    searchQuery = this.value.trim();
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = setTimeout(() => {
+      loadProducts({ category: currentFilter, search: searchQuery });
+    }, 350);
+  });
+  document.getElementById('searchInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') toggleSearch();
+  });
+});
+
+// ===== Init =====
+loadCart();
+loadWishlist();
+updateCart();
+updateWishlistBadge();
+renderWishlistDrawer();
+initPriceTrack();
+checkECPayReturn();
+loadProducts(); // initial fetch — no params = get all
+</script>
+</body>
+</html>

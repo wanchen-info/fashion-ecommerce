@@ -1,0 +1,6 @@
+node_modules/
+data/shop.db
+data/shop.db-shm
+data/shop.db-wal
+.env
+*.log

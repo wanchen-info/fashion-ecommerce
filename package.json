@@ -1,0 +1,13 @@
+{
+  "name": "fashion-ecommerce",
+  "version": "2.0.0",
+  "description": "MODÉ 時尚電商 — 串接綠界金流真實購物網站",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.3"
+  }
+}
